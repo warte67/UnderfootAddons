@@ -48,21 +48,29 @@ A lightweight, manually triggered guild recruitment addon for **World of Warcraf
 
 **From guild advertisements to a more personal guild recruitment assistant.**
 
-Version 2.0 is being planned around configurable recruitment methods, giving players a choice between public advertisements and more personal invitations to guildless adventurers they've encountered in groups.
+Version 2.0 is being planned around configurable recruitment methods, giving players a choice between public advertisements, personal invitations to guildless party members, and one-at-a-time recruitment of eligible players discovered in the current zone.
+
+### Proposed configuration interface
+
+![Proposed MurlocRecruiter 2.0 options window, showing guild settings, recruitment controls, notification preferences, and message libraries.](images/config-proposed.png)
+
+*Early GUI concept — a design mockup, not a screenshot of a working version. Layout, controls, and defaults may change during development.*
 
 **Proposed features include:**
 
 - **In-game configuration GUI** to manage settings and recruitment messages without editing Lua files.
 - **Automatic guild-name detection**, with a manual override when needed.
 - **Party recruitment assistance** that identifies guildless party members on joining, leaving, or manual inspection.
+- **Zone recruitment** that discovers potentially guildless players in the current zone, with a macro-driven, one-candidate-per-activation approach; `/who` compatibility remains to be verified.
 - **Selectable recruitment behavior**: disabled, notify only, or optional automatic whispers (including approval-based recruitment).
 - **Randomized whisper delays** with independently configurable minimum and maximum times for party joins and departures.
-- **Editable message libraries** for public advertisements, invitation endings, party-join whispers, party-departure whispers, and manual whispers.
-- **Candidate management and contact history**, including approval, exclusions, and duplicate-contact protection.
+- **Six editable message libraries** for public advertisements, invitation endings, party-join whispers, party-departure whispers, manual whispers, and zone recruitment whispers.
+- **Candidate management and contact history**, including approval, exclusions, and duplicate-contact protection across recruitment methods.
+- **Out-of-combat notifications and prompts by default**, with configurable behavior and deferred actions rechecked for eligibility.
 - **Account-wide settings by default**, with optional per-character overrides.
 - **Persistent user configuration** stored separately from the factory defaults in `config.lua`.
 
-**Status: Planning / Work in Progress.** These features are proposals and are **not included in the current v1.1.0 release**.
+**Status: Planning / Work in Progress.** These features and the pictured interface are proposals and are **not included in the current v1.1.0 release**.
 
 Read the complete plan, options, and implementation stages in the **[MurlocRecruiter 2.0 Feature & Configuration Specification](MurlocRecruiter/MurlocRecruiter-v2.0-Specification.md)**.
 
