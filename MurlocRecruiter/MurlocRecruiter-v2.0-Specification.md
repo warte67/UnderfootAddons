@@ -246,6 +246,70 @@ These are **proposed defaults**, not all finalized decisions.
 5. **Optional automation:** Implement independently randomized delays, approval requirements, eligibility checks, duplicate suppression, and cancellation.
 6. **Testing and documentation:** Test on WoW Forever, update both README files, and prepare the 2.0 release.
 
+## 14. Zone Recruitment (proposed)
+
+Zone Recruitment adds a third method alongside public advertisements and party recruitment: a manually initiated, one-to-one invitation to a guildless player discovered in the current zone.
+
+### Intended workflow
+
+1. On request, query available player information for the current zone (subject to WoW Forever client capabilities).
+2. Build a temporary list of players whose guildless status can be confirmed; do not treat missing or delayed guild data as proof of being guildless.
+3. Exclude previously contacted players still within the suppression window, manually excluded players, and other ineligible candidates.
+4. Select **one** eligible candidate, optionally at random, or let the recruiter choose from a list.
+5. Select a random message from the dedicated `zoneWhisper` library.
+6. Preview or send according to the configured mode; record successful contact in shared recruitment history.
+
+**One macro activation contacts at most one candidate.** Zone Recruitment is manually initiated by default: no periodic scans, automatic batches, or continuous whispering are proposed.
+
+### Configurable behavior
+
+| Option | Proposed choices or behavior |
+|---|---|
+| Recruitment action | Preview and confirm (suggested default); send one whisper immediately; show candidates for manual selection |
+| Candidate discovery | On-demand scan of current zone; manual refresh |
+| Zone restriction | Current zone only (default) |
+| Candidate selection | Random eligible player or manual selection |
+| Repeat-contact suppression | Reuse shared history; configurable interval (e.g., 24 hours, 7 days, or no automatic repeat) |
+| Exclusions | Reuse account/character exclusion and approval rules where applicable |
+| Message source | Dedicated editable `zoneWhisper` library, with account-wide defaults and optional character override |
+
+### Message library
+
+Add a **sixth** independent message table in `config.lua`:
+
+```lua
+messages = {
+    ads         = {},
+    invitations = {},
+    partyJoin   = {},
+    partyLeave  = {},
+    partyManual = {},
+    zoneWhisper = {}, -- NEW: one-to-one zone recruitment messages
+}
+```
+
+Zone messages should be suitable for a stranger who has not necessarily grouped with the recruiter. The existing GUI message editor features—add, edit, delete, preview, restore defaults, length validation, and configuration inheritance—also apply to this library.
+
+### Proposed commands
+
+| Command | Action |
+|---|---|
+| `/mrecruit zone` | Act on one eligible zone candidate according to the selected mode |
+| `/mrecruit zone scan` | Request or refresh candidate discovery |
+| `/mrecruit zone list` | Display discovered eligible candidates |
+| `/mrecruit zone preview` | Preview candidate and message without sending |
+| `/mrecruit zone config` | Open Zone Recruitment settings |
+
+These commands are proposed additions; the existing 1.1.0 commands remain unchanged. A macro containing `/mrecruit zone` should perform **no more than one** recruitment action per activation.
+
+### Client feasibility and safeguards
+
+The likely discovery mechanism is WoW's `/who` query/results interface. Before implementation, verify whether the WoW Forever Lua API permits addon-initiated zone-filtered queries, exposes guild information in results, and delivers results in a form the addon can process. `/who` may be capped, throttled, delayed, or incomplete; discovery must never be presented as an exhaustive census of the zone.
+
+Zone Recruitment should share candidate history, exclusions, suppression periods, and eligibility checks with party recruitment. It should avoid duplicate invitations across recruitment methods and respect the server's chat and anti-spam rules. If reliable guildless discovery is unavailable, the mode should fail gracefully rather than guess.
+
+**Planning status:** Proposed feature, subject to WoW Forever API verification. Suggested default is **preview and confirm**, with direct one-whisper mode available as an explicit option.
+
 ## Overall direction
 
 **MurlocRecruiter 1.1** helps a guild advertise.
