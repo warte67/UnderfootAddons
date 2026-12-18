@@ -1,12 +1,8 @@
 # UnderfootAddons
 
-*The Underfoot Clan Marketing Department — where
-quality assurance begins after the imp leaves the keyboard.*
+*The Underfoot Clan Marketing Department — where quality assurance begins after the imp leaves the keyboard.*
 
-
-![Warte Underfoot attempts to write a guild recruitment
-advertisement while his imp improves the typing.](images/Recruitment-Imp.png)
-
+![Warte Underfoot attempts to write a guild recruitment advertisement while his imp improves the typing.](images/Recruitment-Imp.png)
 
 **World of Warcraft addons from the Underfoot Clan.**
 
@@ -14,58 +10,81 @@ advertisement while his imp improves the typing.](images/Recruitment-Imp.png)
 
 UnderfootAddons is a growing collection of small World of Warcraft addons created to make everyday gameplay a little more convenient—and occasionally a little more entertaining.
 
-Our first project was built for **<Full Metal Murloc>**, a friendly, inclusive guild with plenty of veteran WoW experience and a healthy appreciation for terrible jokes.
+Our first project, **MurlocRecruiter**, began as a recruitment tool for **<Full Metal Murloc>** and has since grown into a configurable addon that other guilds can use, too.
 
 ## Addon catalog
 
-### MurlocRecruiter
+### MurlocRecruiter — v1.1.0
 
-A lightweight, manually triggered guild recruitment addon for **Full Metal Murloc**.
+A lightweight, manually triggered guild recruitment addon for **World of Warcraft Forever**. Set your guild name and recruitment messages in `config.lua`, then post a randomized advertisement when you choose.
 
-**Features**
+**Current features**
 
-- Randomly selects a recruitment advertisement and a separate invitation ending.
-- Avoids immediately repeating either selection.
-- Supports Guild, Say, Yell, and numbered chat channels.
-- Offers local previews without posting to chat.
-- Enforces a configurable cooldown between posts.
-- Displays a local startup message when loaded.
+- Randomly combines a recruitment advertisement with a separate invitation ending.
+- Avoids immediately repeating the previous advertisement or invitation when alternatives are available.
+- Checks the full message against a configurable chat-length limit (255 bytes by default), choosing only combinations that fit.
+- Supports Guild, Say, Yell, and joined numbered chat channels.
+- Offers local previews without broadcasting or affecting posting history.
+- Enforces a configurable cooldown between manual posts (300 seconds by default).
+- Displays a local startup message and configured guild name when loaded.
 
 **Commands**
 
 | Command | Action |
 | --- | --- |
-| `/mrecruit` | Post to guild chat (default) |
-| `/mrecruit g` | Post to guild chat |
-| `/mrecruit s` | Post to Say |
-| `/mrecruit y` | Post to Yell |
-| `/mrecruit 1` | Post to channel 1 |
-| `/mrecruit 2` | Post to channel 2 |
-| `/mrecruit preview` | Preview a random advertisement locally |
-| `/mrecruit help` | Show available commands |
+| `/mrecruit` | Post to Guild chat (default) |
+| `/mrecruit g` or `/mrecruit guild` | Post to Guild chat |
+| `/mrecruit s` or `/mrecruit say` | Post to Say |
+| `/mrecruit y` or `/mrecruit yell` | Post to Yell |
+| `/mrecruit 1` | Post to joined channel 1 |
+| `/mrecruit 2` | Post to joined channel 2 |
+| `/mrecruit 3` | Post to joined channel 3 (or another valid channel number) |
+| `/mrecruit preview` | Preview a randomly assembled message locally |
+| `/mrecruit help` or `/mrecruit ?` | Show available commands |
 
-The addon **does not automatically post on a timer**. A player must initiate each message. Please respect your server's chat and recruitment rules.
+**MurlocRecruiter 1.1.0 never posts automatically.** Each advertisement requires a player command. Please respect your server's chat and recruitment rules.
 
+## Work in Progress — MurlocRecruiter 2.0
+
+**From guild advertisements to a more personal guild recruitment assistant.**
+
+Version 2.0 is being planned around configurable recruitment methods, giving players a choice between public advertisements and more personal invitations to guildless adventurers they've encountered in groups.
+
+**Proposed features include:**
+
+- **In-game configuration GUI** to manage settings and recruitment messages without editing Lua files.
+- **Automatic guild-name detection**, with a manual override when needed.
+- **Party recruitment assistance** that identifies guildless party members on joining, leaving, or manual inspection.
+- **Selectable recruitment behavior**: disabled, notify only, or optional automatic whispers (including approval-based recruitment).
+- **Randomized whisper delays** with independently configurable minimum and maximum times for party joins and departures.
+- **Editable message libraries** for public advertisements, invitation endings, party-join whispers, party-departure whispers, and manual whispers.
+- **Candidate management and contact history**, including approval, exclusions, and duplicate-contact protection.
+- **Account-wide settings by default**, with optional per-character overrides.
+- **Persistent user configuration** stored separately from the factory defaults in `config.lua`.
+
+**Status: Planning / Work in Progress.** These features are proposals and are **not included in the current v1.1.0 release**.
+
+Read the complete plan, options, and implementation stages in the **[MurlocRecruiter 2.0 Feature & Configuration Specification](MurlocRecruiter/MurlocRecruiter-v2.0-Specification.md)**.
+
+*Underfoot Clan Marketing Department: Now considering quality over quantity. Management is cautiously optimistic.*
 
 ## Download
 
 **[Download UnderfootAddons (ZIP)](https://github.com/warte67/UnderfootAddons/archive/refs/heads/master.zip)**
 
-Download the ZIP, extract it, and copy the desired addon folder
-(e.g., `MurlocRecruiter`) into your WoW `Interface/AddOns/`
-directory.
+Download the ZIP, extract it, and copy the desired addon folder (for example, `MurlocRecruiter`) into your WoW `Interface/AddOns/` directory.
 
 You do not need Git or a GitHub account to download the addons.
-
 
 ## Installation
 
 1. Download or clone this repository.
-2. Find the addon folder you want to install (for example, `MurlocRecruiter`).
+2. Find the `MurlocRecruiter` folder.
 3. Copy that folder into your WoW installation's `Interface/AddOns/` directory.
-4. Make sure `MurlocRecruiter.toc` and `MurlocRecruiter.lua` are directly inside `Interface/AddOns/MurlocRecruiter/`—not nested in an extra folder.
-5. Launch WoW or type `/reload` if the game is running.
-6. For MurlocRecruiter, enter `/mrecruit help` to get started.
+4. Make sure `MurlocRecruiter.toc`, `config.lua`, and `MurlocRecruiter.lua` are directly inside `Interface/AddOns/MurlocRecruiter/`, not nested in an extra folder.
+5. Edit `config.lua` to set your guild name and messages, if desired.
+6. Launch WoW or type `/reload` if the game is running.
+7. Enter `/mrecruit help` to get started, or `/mrecruit preview` to test a message locally.
 
 Example installation layout:
 
@@ -75,21 +94,45 @@ World of Warcraft/
     └── AddOns/
         └── MurlocRecruiter/
             ├── MurlocRecruiter.toc
+            ├── config.lua
             ├── MurlocRecruiter.lua
-            └── README.txt        (optional)
+            ├── README.txt                         (optional)
+            └── MurlocRecruiter-v2.0-Specification.md (optional)
 ```
 
-> **Compatibility:** MurlocRecruiter was developed for the WoW Forever client. Compatibility with other WoW clients or versions has not been verified.
+> **Compatibility:** MurlocRecruiter was developed for the WoW Forever client (`## Interface: 16001`). Compatibility with other WoW clients or versions has not been verified.
 
-## Configuration
+## Configuration — v1.1.0
 
-MurlocRecruiter can be customized by editing `MurlocRecruiter.lua`:
+Open **`MurlocRecruiter/config.lua`** in a text editor. This is the configuration file for the current release; you should not need to edit `MurlocRecruiter.lua` for ordinary customization.
 
-- **`cooldown`** — minimum number of seconds between posts; use `150` for 2.5 minutes.
-- **`ads`** — recruitment message templates, without the final whisper invitation.
-- **`invitations`** — randomized endings that explicitly invite readers to whisper for an invite.
+| Setting | Purpose | Current default |
+| --- | --- | --- |
+| `guildName` | Guild name automatically prefixed to each advertisement as `<Guild Name>` | `Downtime` |
+| `cooldown` | Minimum number of seconds between manual posts | `300` (5 minutes) |
+| `maxChatLength` | Maximum assembled message length in bytes | `255` |
+| `ads` | Recruitment message bodies, without the guild-name prefix or invitation ending | 30 messages |
+| `invitations` | Randomized invitation endings | 20 endings |
 
-After changing the Lua file, type `/reload` in game. Use `/mrecruit preview` to inspect the resulting messages before posting.
+For example:
+
+```lua
+guildName = "Your Guild Name",
+cooldown = 300,
+maxChatLength = 255,
+```
+
+**Editing messages:** Add or modify quoted strings in the `ads` and `invitations` tables. Keep the commas separating entries. Advertisement bodies should not include the guild name; the addon adds `<Guild Name>` automatically. The final message is assembled as:
+
+```text
+<Guild Name> advertisement text invitation ending
+```
+
+The addon selects only advertisement/invitation combinations that fit within `maxChatLength`. If no combination fits, it displays a local error instead of posting.
+
+After editing `config.lua`, type `/reload` in game, then use `/mrecruit preview` to check the resulting messages before posting.
+
+> **Coming in 2.0:** An in-game editor and SavedVariables-based overrides are planned so users can keep personal changes without modifying the factory-default configuration file.
 
 ## Future addons
 
