@@ -50,6 +50,14 @@ A lightweight, manually triggered guild recruitment addon for **World of Warcraf
 
 Version 2.0 is being planned around configurable recruitment methods, giving players a choice between public advertisements, personal invitations to guildless party members, and one-at-a-time recruitment of eligible players discovered in the current zone.
 
+### Core design rule — Player-Initiated Messaging Only
+
+> **No automatic outgoing messages. Ever.** MurlocRecruiter will **never** send a public advertisement, channel message, or private whisper without an explicit player-initiated slash command or macro keypress. **One activation sends at most one message.** There will be no background sending timers, unattended broadcasts, or automatically queued whispers.
+>
+> The addon may automatically observe party changes, track candidates, and prepare **local-only** recruitment notifications. These notifications and prompts appear **outside combat only by default**; events detected during combat can be held for later presentation. A notification is not permission to send a message.
+
+This is a permanent design rule for version 2.0, not an optional setting.
+
 ### Proposed configuration interface
 
 ![Proposed MurlocRecruiter 2.0 options window, showing guild settings, recruitment controls, notification preferences, and message libraries.](images/config-proposed.png)
@@ -62,11 +70,11 @@ Version 2.0 is being planned around configurable recruitment methods, giving pla
 - **Automatic guild-name detection**, with a manual override when needed.
 - **Party recruitment assistance** that identifies guildless party members on joining, leaving, or manual inspection.
 - **Zone recruitment** that discovers potentially guildless players in the current zone, with a macro-driven, one-candidate-per-activation approach; `/who` compatibility remains to be verified.
-- **Selectable recruitment behavior**: disabled, notify only, or optional automatic whispers (including approval-based recruitment).
-- **Randomized whisper delays** with independently configurable minimum and maximum times for party joins and departures.
+- **Player-controlled recruitment**: candidate notifications, approval and selection tools, and explicit macro/slash commands for every outgoing message.
+- **One message per activation**: each command can select one eligible recipient and one randomized message, but never initiate unattended follow-up sends.
 - **Six editable message libraries** for public advertisements, invitation endings, party-join whispers, party-departure whispers, manual whispers, and zone recruitment whispers.
 - **Candidate management and contact history**, including approval, exclusions, and duplicate-contact protection across recruitment methods.
-- **Out-of-combat notifications and prompts by default**, with configurable behavior and deferred actions rechecked for eligibility.
+- **Out-of-combat local notifications and prompts by default**, with deferred notices rechecked for relevance; no outgoing messages are queued for automatic sending.
 - **Account-wide settings by default**, with optional per-character overrides.
 - **Persistent user configuration** stored separately from the factory defaults in `config.lua`.
 
