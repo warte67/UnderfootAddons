@@ -1,6 +1,6 @@
 # UnderfootAddons
 
-*The Underfoot Clan Marketing Department — where quality assurance begins after the imp leaves the keyboard.*
+*The Underfoot Clan Marketing Department - where quality assurance begins after the imp leaves the keyboard.*
 
 ![Warte Underfoot attempts to write a guild recruitment advertisement while his imp improves the typing.](images/Recruitment-Imp.png)
 
@@ -8,13 +8,13 @@
 
 *Useful tools. Questionable methods. Surprisingly few explosions.*
 
-UnderfootAddons is a growing collection of small World of Warcraft addons created to make everyday gameplay a little more convenient—and occasionally a little more entertaining.
+UnderfootAddons is a growing collection of small World of Warcraft addons created to make everyday gameplay a little more convenient-and occasionally a little more entertaining.
 
 Our first project, **MurlocRecruiter**, began as a recruitment tool for **<Full Metal Murloc>** and has since grown into a configurable addon that other guilds can use, too.
 
 ## Addon catalog
 
-### MurlocRecruiter — v1.1.0
+### MurlocRecruiter - v1.1.0
 
 A lightweight, manually triggered guild recruitment addon for **World of Warcraft Forever**. Set your guild name and recruitment messages in `config.lua`, then post a randomized advertisement when you choose.
 
@@ -44,13 +44,13 @@ A lightweight, manually triggered guild recruitment addon for **World of Warcraf
 
 **MurlocRecruiter 1.1.0 never posts automatically.** Each advertisement requires a player command. Please respect your server's chat and recruitment rules.
 
-## Work in Progress — MurlocRecruiter 2.0
+## Work in Progress - MurlocRecruiter 2.0
 
 **From guild advertisements to a more personal guild recruitment assistant.**
 
 Version 2.0 is being planned around configurable recruitment methods, giving players a choice between public advertisements, personal invitations to guildless party members, and one-at-a-time recruitment of eligible players discovered in the current zone.
 
-### Core design rule — Player-Initiated Messaging Only
+### Core design rule - Player-Initiated Messaging Only
 
 > **No automatic outgoing messages. Ever.** MurlocRecruiter will **never** send a public advertisement, channel message, or private whisper without an explicit player-initiated slash command or macro keypress. **One activation sends at most one message.** There will be no background sending timers, unattended broadcasts, or automatically queued whispers.
 >
@@ -62,7 +62,7 @@ This is a permanent design rule for version 2.0, not an optional setting.
 
 ![Proposed MurlocRecruiter 2.0 options window, showing guild settings, recruitment controls, notification preferences, and message libraries.](images/config-proposed.png)
 
-*Early GUI concept — a design mockup, not a screenshot of a working version. Layout, controls, and defaults may change during development.*
+*Early GUI concept - a design mockup, not a screenshot of a working version. Layout, controls, and defaults may change during development.*
 
 **Proposed features include:**
 
@@ -118,7 +118,7 @@ World of Warcraft/
 
 > **Compatibility:** MurlocRecruiter was developed for the WoW Forever client (`## Interface: 16001`). Compatibility with other WoW clients or versions has not been verified.
 
-## Configuration — v1.1.0
+## Configuration - v1.1.0
 
 Open **`MurlocRecruiter/config.lua`** in a text editor. This is the configuration file for the current release; you should not need to edit `MurlocRecruiter.lua` for ordinary customization.
 
